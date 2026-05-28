@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOG | دار الحقائب النسائية الفاخرة</title>
+    <meta name="description" content="اكتشف الهوية البصرية لبراند VOG للحقائب النسائية الفاخرة. استمتع بتجربة التخصيص التفاعلي للحقيبة، واطلع على فلسفة تصميم اللوجو والقفل المعدني المبتكر.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Luxury Overlay & Loader -->
+    <div id="loader" class="loader-container">
+        <div class="loader-content">
+            <h1 class="loader-logo">V O G</h1>
+            <div class="loader-line"></div>
+            <p class="loader-subtitle">فخامة التفاصيل وأصالة التصميم</p>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="luxury-header">
+        <div class="header-container">
+            <div class="logo-wrapper">
+                <a href="#" class="brand-logo">V O G</a>
+            </div>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#hero" class="nav-link active">الرئيسية</a></li>
+                    <li><a href="#concept" class="nav-link">مفهوم الهوية</a></li>
+                    <li><a href="#collections" class="nav-link">المجموعة الفاخرة</a></li>
+                    <li><a href="#customizer" class="nav-link">معمل التخصيص</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button id="soundToggle" class="sound-toggle-btn" aria-label="تشغيل/كتم الصوت" title="تشغيل/كتم المؤثرات الصوتية الفاخرة">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <a href="#customizer" class="cta-button-header">تخصيص حقيبتك</a>
+                <button class="mobile-nav-toggle" aria-label="Open Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-bg-lights">
+                <div class="light-orb orb-1"></div>
+                <div class="light-orb orb-2"></div>
+            </div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <span class="hero-tag">حيث تلتقي الموضة بالهندسة الفاخرة</span>
+                    <h1 class="hero-title">علامة تميزكِ المطلقة</h1>
+                    <p class="hero-description">
+                        مجموعة حقائب نسائية صُممت لتتجاوز الزمن. تجسيد حسي للقوة، النعومة، والأناقة المختزلة في تفاصيل معدنية هندسية تروي قصة التميز.
+                    </p>
+                    <div class="hero-ctas">
+                        <a href="#customizer" class="btn btn-primary">ابدئي التخصيص الآن <i class="fa-solid fa-wand-magic-sparkles mr-2"></i></a>
+                        <a href="#concept" class="btn btn-outline">اكتشفي قصة الهوية <i class="fa-solid fa-arrow-down ml-2"></i></a>
+                    </div>
+                </div>
+                
+                <div class="hero-showcase">
+                    <div class="floating-logo-card">
+                        <!-- Custom SVG Monogram representation in Gold with 3D shadow effect -->
+                        <div class="monogram-svg-container">
+                            <svg class="interactive-monogram-svg" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#F2C94C" />
+                                        <stop offset="50%" stop-color="#F2994A" />
+                                        <stop offset="100%" stop-color="#B8860B" />
+                                    </linearGradient>
+                                    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+                                        <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.5"/>
+                                    </filter>
+                                </defs>
+                                <!-- The V logo merged with bag handles in a luxury lock shape -->
+                                <path d="M15 15 C15 5, 35 5, 35 25 L35 40 L45 40 L45 25 C45 5, 65 5, 65 15 C65 5, 85 5, 85 25 L85 45 C85 65, 75 75, 50 100 C25 75, 15 65, 15 45 Z" fill="none" stroke="url(#gold-grad)" stroke-width="4" filter="url(#shadow)" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="50" cy="55" r="8" fill="url(#gold-grad)" filter="url(#shadow)"/>
+                                <path d="M50 63 L50 80" stroke="url(#gold-grad)" stroke-width="4" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <div class="card-brand-name">V O G</div>
+                        <div class="card-brand-concept">رمز الأصالة المدمج كقفل حقيبة</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Concept Section (Bento Grid) -->
+        <section id="concept" class="concept-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-subtitle">الفلسفة وراء الهوية البصرية</span>
+                    <h2 class="section-title">تشريح فكرة لوجو VOG</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- Card 1: The Monogram -->
+                    <div class="bento-card card-monogram">
+                        <div class="card-icon"><i class="fa-solid fa-gem"></i></div>
+                        <h3>الرمز المرئي (Monogram)</h3>
+                        <p>الدمج العبقري بين حرف الـ V ويد حقيبة اليد النسائية. هذا الرمز ليس مجرد علامة مطبوعة، بل صُمم خصيصاً ليكون قفلاً معدنياً مجسماً (3D Lock) يبرز في واجهة الحقيبة كجوهرة ذهبية تطبع براند VOG في الذاكرة البصرية.</p>
+                        <div class="monogram-interactive-demo">
+                            <div class="bag-lock-preview gold-lock">
+                                <span class="lock-label">القفل الذهبي</span>
+                                <div class="gold-lock-icon"></div>
+                            </div>
+                            <div class="bag-lock-preview silver-lock">
+                                <span class="lock-label">القفل الفضي</span>
+                                <div class="silver-lock-icon"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: The Typography -->
+                    <div class="bento-card card-typography">
+                        <div class="card-icon"><i class="fa-solid fa-font"></i></div>
+                        <h3>خط الموضة الأصيل (Typography)</h3>
+                        <p>تم اختيار خط Serif الفاخر من عائلة **Didot** و **Bodoni Moda** المعدلة لاسم البراند المكتوب (VOG). يعبر الخط العريض عن القوة الهندسية، بينما ترمز زواياه الرفيعة للنعومة الكلاسيكية.</p>
+                        <div class="typography-preview">
+                            <div class="preview-text">VOG</div>
+                            <div class="preview-details">
+                                <span>خط Serif فاخر عريض</span>
+                                <span class="divider-v"></span>
+                                <span>تباعد أحرف متساوي (Kerning)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: The Color Palette -->
+                    <div class="bento-card card-palette">
+                        <div class="card-icon"><i class="fa-solid fa-palette"></i></div>
+                        <h3>لوحة الألوان الملكية</h3>
+                        <p>ألوان تعكس الثراء الهادئ والرفاهية الصامتة (Quiet Luxury). لوحة تجمع الكلاسيكية والعصرية لتناسب التغليف والجلود الفاخرة.</p>
+                        <div class="color-palette-swatches">
+                            <div class="swatch-item" style="--swatch-color: #0D0D0D;" data-name="أسود ملكي" data-hex="#0D0D0D">
+                                <div class="swatch-color"></div>
+                                <span class="swatch-title">أسود ملكي</span>
+                                <span class="swatch-hex">#0D0D0D</span>
+                            </div>
+                            <div class="swatch-item" style="--swatch-color: #C5A059;" data-name="ذهبي مطفي" data-hex="#C5A059">
+                                <div class="swatch-color"></div>
+                                <span class="swatch-title">ذهبي مطفي</span>
+                                <span class="swatch-hex">#C5A059</span>
+                            </div>
+                            <div class="swatch-item" style="--swatch-color: #E6D8D2;" data-name="نيود دافئ" data-hex="#E6D8D2">
+                                <div class="swatch-color"></div>
+                                <span class="swatch-title">نيود دافئ</span>
+                                <span class="swatch-hex">#E6D8D2</span>
+                            </div>
+                            <div class="swatch-item" style="--swatch-color: #0B251E;" data-name="أخضر زمردي" data-hex="#0B251E">
+                                <div class="swatch-color"></div>
+                                <span class="swatch-title">أخضر زمردي</span>
+                                <span class="swatch-hex">#0B251E</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visual Collections Catalog Section -->
+        <section id="collections" class="collections-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-subtitle">من وحي خيال الهوية البصرية</span>
+                    <h2 class="section-title">حقائب VOG في بيئتها الواقعية</h2>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="catalog-grid">
+                    <!-- Catalog Item 1: Royal Black -->
+                    <div class="catalog-card">
+                        <div class="card-image-wrapper">
+                            <img src="assets/vog_black_bag.png" alt="حقيبة VOG الكلاسيكية بالجلد الأسود الملكي والقفل الذهبي" class="catalog-img">
+                            <div class="card-badge">النسخة الكلاسيكية</div>
+                        </div>
+                        <div class="card-info">
+                            <span class="card-model">VOG Classic Noir</span>
+                            <h3>حقيبة الأسود الملكي</h3>
+                            <p>تزاوج ساحر بين الجلد الطبيعي الفاخر باللون الأسود العميق، وقفل VOG الذهبي المبتكر ببريق أخّاذ يسلب الأنفاس.</p>
+                            <div class="card-specs">
+                                <span><i class="fa-solid fa-circle text-black"></i> جلد كلاسيكي ناعم</span>
+                                <span><i class="fa-solid fa-shield-halved"></i> ذهب عيار 18 مطفي</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Catalog Item 2: Luxury Nude -->
+                    <div class="catalog-card">
+                        <div class="card-image-wrapper">
+                            <img src="assets/vog_nude_bag.png" alt="حقيبة VOG باللون النيود البيج الفاخر" class="catalog-img">
+                            <div class="card-badge">الفخامة الهادئة</div>
+                        </div>
+                        <div class="card-info">
+                            <span class="card-model">VOG Nude Satin</span>
+                            <h3>حقيبة النيود الساحرة</h3>
+                            <p>درجة بيج ناعمة تتماشى مع أرقى صيحات الموضة العالمية، تعكس هدوءً نبيلاً وتناغماً تاماً مع التفاصيل الذهبية الدافئة.</p>
+                            <div class="card-specs">
+                                <span><i class="fa-solid fa-circle text-nude"></i> جلد الساتان الفاخر</span>
+                                <span><i class="fa-solid fa-shield-halved"></i> تفاصيل ذهبية دافئة</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Catalog Item 3: Emerald Crocodile -->
+                    <div class="catalog-card">
+                        <div class="card-image-wrapper">
+                            <img src="assets/vog_green_bag.png" alt="حقيبة VOG بنقشة جلد التمساح واللون الأخضر الزمردي" class="catalog-img">
+                            <div class="card-badge">نسخة محدودة</div>
+                        </div>
+                        <div class="card-info">
+                            <span class="card-model">VOG Emerald Croco</span>
+                            <h3>حقيبة الزمرد والنقش البارز</h3>
+                            <p>أخضر زمردي غامق بنقشة جلد تمساح فائقة الفخامة مصقولة يدوياً، مع قفل V معدني يمنحها لمسة ملكية فريدة.</p>
+                            <div class="card-specs">
+                                <span><i class="fa-solid fa-circle text-emerald"></i> جلد تمساح بارز</span>
+                                <span><i class="fa-solid fa-shield-halved"></i> قفل هندسي ذهبي</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Handbag Customizer (Studio Simulator) -->
+        <section id="customizer" class="customizer-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-subtitle">اصنعي تحفتك الفنية الخاصة</span>
+                    <h2 class="section-title">استديو التخصيص التفاعلي من VOG</h2>
+                    <p class="section-intro">جربي دمج تفاصيل الهوية البصرية، ملمس الجلد، والألوان، وقومي بتوليد ملف مواصفات تصميم حقيبتكِ الجاهز للتنفيذ فوراً.</p>
+                    <div class="section-divider"></div>
+                </div>
+
+                <div class="customizer-grid">
+                    
+                    <!-- Left Column: The Interactive Live Preview -->
+                    <div class="customizer-preview-panel">
+                        <div class="studio-lighting-status">
+                            <span class="pulse-indicator"></span>
+                            <span>استوديو التخصيص ثلاثي الأبعاد نشط</span>
+                        </div>
+                        
+                        <!-- Interactive Bag Rendering Container -->
+                        <div class="bag-canvas-container" id="bagCanvasContainer">
+                            <div class="glow-effect"></div>
+                            
+                            <!-- Detailed SVG of Handbag to apply dynamic variables -->
+                            <svg id="handbagSvg" class="handbag-vector" viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <!-- Metallic Finish Gradients -->
+                                    <linearGradient id="metal-gold" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#FFE57F"/>
+                                        <stop offset="30%" stop-color="#FFD54F"/>
+                                        <stop offset="70%" stop-color="#D4AF37"/>
+                                        <stop offset="100%" stop-color="#AA7C11"/>
+                                    </linearGradient>
+                                    
+                                    <linearGradient id="metal-silver" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#FFFFFF"/>
+                                        <stop offset="30%" stop-color="#E0E0E0"/>
+                                        <stop offset="70%" stop-color="#9E9E9E"/>
+                                        <stop offset="100%" stop-color="#616161"/>
+                                    </linearGradient>
+
+                                    <linearGradient id="metal-gunmetal" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#757575"/>
+                                        <stop offset="30%" stop-color="#424242"/>
+                                        <stop offset="70%" stop-color="#212121"/>
+                                        <stop offset="100%" stop-color="#000000"/>
+                                    </linearGradient>
+
+                                    <!-- Realistic Shadows and Gradients for Bag Body -->
+                                    <radialGradient id="inner-shadow" cx="50%" cy="50%" r="50%">
+                                        <stop offset="70%" stop-color="#000000" stop-opacity="0"/>
+                                        <stop offset="100%" stop-color="#000000" stop-opacity="0.4"/>
+                                    </radialGradient>
+
+                                    <!-- Crocodile Texture Pattern Overlay -->
+                                    <pattern id="croco-pattern" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="scale(0.8)">
+                                        <path d="M 0 0 L 20 0 L 20 20 L 0 20 Z" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
+                                        <path d="M 20 0 L 40 0 L 40 20 L 20 20 Z" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
+                                        <path d="M 0 20 L 20 20 L 20 40 L 0 40 Z" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
+                                        <path d="M 20 20 L 40 20 L 40 40 L 20 40 Z" fill="none" stroke="#000000" stroke-opacity="0.12" stroke-width="1"/>
+                                        <path d="M 10 10 Q 20 5 30 10" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="1.5"/>
+                                        <path d="M 10 30 Q 20 25 30 30" fill="none" stroke="#000000" stroke-opacity="0.08" stroke-width="1.5"/>
+                                    </pattern>
+
+                                    <!-- Suede Grain Texture Pattern Overlay -->
+                                    <pattern id="suede-pattern" width="10" height="10" patternUnits="userSpaceOnUse">
+                                        <circle cx="2" cy="2" r="0.8" fill="#000" fill-opacity="0.06"/>
+                                        <circle cx="7" cy="7" r="0.8" fill="#000" fill-opacity="0.06"/>
+                                        <circle cx="5" cy="1" r="0.5" fill="#000" fill-opacity="0.04"/>
+                                        <circle cx="1" cy="6" r="0.5" fill="#000" fill-opacity="0.04"/>
+                                    </pattern>
+
+                                    <!-- Drop Shadow filter for premium 3D look -->
+                                    <filter id="premium-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+                                        <feOffset dx="0" dy="12" result="offsetblur"/>
+                                        <feComponentTransfer>
+                                            <feFuncA type="linear" slope="0.4"/>
+                                        </feComponentTransfer>
+                                        <feMerge> 
+                                            <feMergeNode/>
+                                            <feMergeNode in="SourceGraphic"/>
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+
+                                <!-- BAG SHADOW ON THE FLOOR -->
+                                <ellipse cx="200" cy="420" rx="140" ry="18" fill="#000000" fill-opacity="0.35" filter="blur(8px)" />
+
+                                <g filter="url(#premium-shadow)">
+                                    <!-- 1. BAG HANDLE (يد الشنطة) -->
+                                    <path id="bagHandle" d="M 120 180 C 120 70, 280 70, 280 180" fill="none" stroke="#0D0D0D" stroke-width="26" stroke-linecap="round"/>
+                                    <path id="bagHandleInner" d="M 120 180 C 120 70, 280 70, 280 180" fill="none" stroke="#000000" stroke-opacity="0.25" stroke-width="26" stroke-linecap="round" filter="blur(2px)"/>
+                                    <path id="bagHandleAccent" d="M 120 180 C 120 70, 280 70, 280 180" fill="none" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="8" stroke-linecap="round"/>
+
+                                    <!-- Handle Metal Connectors -->
+                                    <rect x="108" y="170" width="24" height="24" rx="4" fill="url(#metal-gold)" class="metal-part"/>
+                                    <rect x="268" y="170" width="24" height="24" rx="4" fill="url(#metal-gold)" class="metal-part"/>
+
+                                    <!-- 2. BAG MAIN BODY (جسم الشنطة الرئيسي) -->
+                                    <!-- Using paths for structured chic modern trapezoid shape -->
+                                    <path id="bagBody" d="M 90 180 L 310 180 Q 340 180, 335 210 L 320 380 Q 315 410, 280 410 L 120 410 Q 85 410, 80 380 L 65 210 Q 60 180, 90 180 Z" fill="#0D0D0D" />
+                                    
+                                    <!-- Texture overlay layers -->
+                                    <path id="bagTextureCroc" d="M 90 180 L 310 180 Q 340 180, 335 210 L 320 380 Q 315 410, 280 410 L 120 410 Q 85 410, 80 380 L 65 210 Q 60 180, 90 180 Z" fill="url(#croco-pattern)" style="display: none; mix-blend-mode: multiply;"/>
+                                    <path id="bagTextureSuede" d="M 90 180 L 310 180 Q 340 180, 335 210 L 320 380 Q 315 410, 280 410 L 120 410 Q 85 410, 80 380 L 65 210 Q 60 180, 90 180 Z" fill="url(#suede-pattern)" style="display: none; mix-blend-mode: multiply;"/>
+
+                                    <!-- 3D Shadow layer on bag body -->
+                                    <path d="M 90 180 L 310 180 Q 340 180, 335 210 L 320 380 Q 315 410, 280 410 L 120 410 Q 85 410, 80 380 L 65 210 Q 60 180, 90 180 Z" fill="url(#inner-shadow)" style="mix-blend-mode: multiply;"/>
+
+                                    <!-- 3. ELEGANT STITCHING (الخياطة اليدوية الراقية كعنصر جمالي) -->
+                                    <path id="bagStitching" d="M 95 190 L 305 190 Q 328 190, 325 212 L 310 378 Q 306 400, 275 400 L 125 400 Q 94 400, 90 378 L 75 212 Q 72 190, 95 190 Z" fill="none" stroke="#C5A059" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.6"/>
+
+                                    <!-- 4. FLAP DESIGN (الغطاء الأمامي بتصميمه المنحني الفاخر) -->
+                                    <path id="bagFlap" d="M 90 180 L 310 180 Q 325 180, 322 200 L 312 280 Q 308 310, 278 310 L 122 310 Q 92 310, 88 280 L 78 200 Q 75 180, 90 180 Z" fill="#1A1A1A"/>
+                                    <!-- Flap stitching -->
+                                    <path id="bagFlapStitching" d="M 93 188 L 307 188 Q 318 188, 316 200 L 306 276 Q 302 300, 274 300 L 126 300 Q 98 300, 94 276 L 84 200 Q 82 188, 93 188 Z" fill="none" stroke="#C5A059" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.6"/>
+
+                                    <!-- 5. THE BRAND V-LOCK MONOGRAM (قفل VOG البصري الرائع كبطل للتصميم) -->
+                                    <g id="vLockGroup" transform="translate(150, 255)">
+                                        <!-- Lock base mount Plate -->
+                                        <rect x="25" y="10" width="50" height="50" rx="8" fill="url(#metal-gold)" class="metal-part" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.3))"/>
+                                        <circle cx="50" cy="35" r="18" fill="#111" />
+                                        
+                                        <!-- Interactive V Monogram Handle Lock -->
+                                        <!-- Scale / Shape mimics the luxury logo handles -->
+                                        <path class="metal-part" d="M 32 20 C 32 12, 42 12, 42 22 L 42 28 L 47 28 L 47 22 C 47 12, 57 12, 57 20 C 57 12, 67 12, 67 22 L 67 30 C 67 40, 62 45, 50 56 C 38 45, 33 40, 33 30 Z" fill="none" stroke="url(#metal-gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <circle class="metal-part" cx="50" cy="35" r="4" fill="url(#metal-gold)"/>
+                                        <path class="metal-part" d="M50 39 L50 48" stroke="url(#metal-gold)" stroke-width="2" stroke-linecap="round" />
+                                    </g>
+
+                                    <!-- 6. PERSONALISED GOLD FOIL INITIALS (حروف المشتري المطبوعة بورق الذهب) -->
+                                    <text id="foilInitials" x="200" y="365" font-family="'Playfair Display', serif" font-size="14" font-weight="600" fill="url(#metal-gold)" letter-spacing="4" text-anchor="middle" opacity="0"></text>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Initial Customization Preview Summary Info -->
+                        <div class="customizer-summary-footer">
+                            <div class="summary-item">
+                                <span class="summary-label">الجلد المختار:</span>
+                                <span id="summaryLeather" class="summary-value">أسود ملكي كلاسيكي</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">المعدن والقفل:</span>
+                                <span id="summaryMetal" class="summary-value">ذهبي مطفي (عقد 18)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: The Customizer Controls Panel -->
+                    <div class="customizer-controls-panel">
+                        <h3 class="controls-title"><i class="fa-solid fa-sliders ml-2 text-gold"></i>خصائص التصميم</h3>
+                        <p class="controls-desc">قُم بتهيئة وتعديل كل مليمتر من حقيبتكِ لتتلاءم مع تطلعاتكِ الفاخرة.</p>
+                        
+                        <!-- Control Block 1: Leather Color Selector -->
+                        <div class="control-group">
+                            <label class="control-label">لون جلد الحقيبة الرئيسي</label>
+                            <div class="color-options-grid">
+                                <button class="color-option-btn active" data-color="#0D0D0D" data-name="أسود ملكي كلاسيكي" style="background-color: #0D0D0D;" title="أسود ملكي"></button>
+                                <button class="color-option-btn" data-color="#E6D8D2" data-name="نيود الساتان الفاخر" style="background-color: #E6D8D2;" title="نيود بيج"></button>
+                                <button class="color-option-btn" data-color="#0B251E" data-name="أخضر زمردي إيطالي" style="background-color: #0B251E;" title="أخضر زمردي"></button>
+                                <button class="color-option-btn" data-color="#6b1d1f" data-name="أحمر قرمزي مخملي" style="background-color: #6b1d1f;" title="أحمر قرمزي"></button>
+                                <button class="color-option-btn" data-color="#F2F0EA" data-name="أبيض عاجي راقي" style="background-color: #F2F0EA;" title="أبيض عاجي"></button>
+                            </div>
+                        </div>
+
+                        <!-- Control Block 2: Leather Texture Selector -->
+                        <div class="control-group">
+                            <label class="control-label">نوع وملمس الجلد (Texture)</label>
+                            <div class="texture-options-list">
+                                <button class="texture-option-btn active" data-texture="smooth" data-name="جلد كلاسيكي ناعم (Smooth Matte)">
+                                    <div class="texture-preview texture-smooth-bg"></div>
+                                    <div class="texture-info">
+                                        <h4>جلد ناعم (Matte Leather)</h4>
+                                        <p>ملمس مخملي أملس يعكس الفخامة الصامتة التقليدية.</p>
+                                    </div>
+                                    <i class="fa-regular fa-circle-check select-icon"></i>
+                                </button>
+
+                                <button class="texture-option-btn" data-texture="croc" data-name="جلد التمساح البارز (Crocodile Embossed)">
+                                    <div class="texture-preview texture-croc-bg"></div>
+                                    <div class="texture-info">
+                                        <h4>جلد تمساح بارز (Croco Pattern)</h4>
+                                        <p>نقش هندسي بارز من جلد الطبيعي الفاخر لإعطاء طابع جريء.</p>
+                                    </div>
+                                    <i class="fa-regular fa-circle-check select-icon"></i>
+                                </button>
+
+                                <button class="texture-option-btn" data-texture="suede" data-name="جلد السويد المخملي (Suede Grain)">
+                                    <div class="texture-preview texture-suede-bg"></div>
+                                    <div class="texture-info">
+                                        <h4>جلد سويد مخملي (Suede Leather)</h4>
+                                        <p>ملمس دافئ غير مصقول يمنح الحقيبة روحاً عصرية فريدة.</p>
+                                    </div>
+                                    <i class="fa-regular fa-circle-check select-icon"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Control Block 3: Metallic Lock Finish Selector -->
+                        <div class="control-group">
+                            <label class="control-label">طلاء القفل المعدني (V-Lock Finish)</label>
+                            <div class="metal-options-grid">
+                                <button class="metal-option-btn active" data-metal="gold" data-gradient="url(#metal-gold)" data-name="ذهبي مطفي (Matte Gold)">
+                                    <div class="metal-swatch swatch-gold"></div>
+                                    <span>ذهبي مطفي</span>
+                                </button>
+                                <button class="metal-option-btn" data-metal="silver" data-gradient="url(#metal-silver)" data-name="فضي مصقول (Polished Silver)">
+                                    <div class="metal-swatch swatch-silver"></div>
+                                    <span>فضي مصقول</span>
+                                </button>
+                                <button class="metal-option-btn" data-metal="gunmetal" data-gradient="url(#metal-gunmetal)" data-name="أسود داكن (Gunmetal Black)">
+                                    <div class="metal-swatch swatch-gunmetal"></div>
+                                    <span>أسود داكن</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Control Block 4: Initials Personalization -->
+                        <div class="control-group">
+                            <label class="control-label">نقش الحروف الشخصية (Personalised Embossing)</label>
+                            <p class="group-sublabel">اطبعي أول حرفين من اسمك بصفائح الذهب عيار 18 على الجزء السفلي للحقيبة.</p>
+                            <div class="initials-input-wrapper">
+                                <input type="text" id="initialsInput" maxlength="2" placeholder="مثال: AB" aria-label="نقش الحروف الشخصية">
+                                <span class="input-char-counter">0 / 2</span>
+                            </div>
+                        </div>
+
+                        <!-- Control Block 5: Generate Brief PDF/Text -->
+                        <div class="brief-actions">
+                            <button id="generateBriefBtn" class="btn btn-primary btn-block"><i class="fa-solid fa-file-invoice mr-2"></i>توليد ملف مواصفات التصميم للمصنع</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live-generated design brief container (hidden by default, reveals with animation) -->
+                <div id="briefResultContainer" class="brief-result-card" style="display: none;">
+                    <div class="brief-card-header">
+                        <div class="brief-logo">V O G</div>
+                        <div class="brief-title-wrap">
+                            <h4>وثيقة الهوية الفنية ومواصفات الحقيبة المخصصة</h4>
+                            <span>رمز الوثيقة الفريد: VOG-2026-<span id="briefSerial">4829</span></span>
+                        </div>
+                        <button id="closeBriefBtn" class="close-brief-btn" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+
+                    <div class="brief-card-body">
+                        <div class="brief-intro-para">
+                            <p><strong>عزيزي المصمم / مدير خط الإنتاج بالمصنع،</strong></p>
+                            <p>أدناه هي المواصفات الفنية النهائية المعتمدة لحقيبة VOG النسائية الفاخرة بناءً على رغبة العميل وتوجيهات الهوية البصرية الرسمية للعلامة التجارية. يرجى اتباع هذه المعايير بدقة متناهية لضمان مستوى الجودة المطلوب للعلامة الفاخرة.</p>
+                        </div>
+
+                        <table class="brief-specs-table">
+                            <thead>
+                                <tr>
+                                    <th>العنصر</th>
+                                    <th>التفاصيل والمواصفات المعتمدة</th>
+                                    <th>تعليمات خط الإنتاج بالمصنع</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>اللون المختار (Color)</strong></td>
+                                    <td><span id="briefColorName" class="highlight-text">أسود ملكي كلاسيكي</span> (<span id="briefColorHex">#0D0D0D</span>)</td>
+                                    <td>صبغ الجلود بدقة وبطبقة مزدوجة معالجة ضد الخدش والبهتان.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ملمس ونوع الجلد (Leather Texture)</strong></td>
+                                    <td><span id="briefTextureName" class="highlight-text">جلد كلاسيكي ناعم (Smooth Matte)</span></td>
+                                    <td>استخدام جلد العجل الطبيعي الإيطالي ذو الملمس الأملس غير اللامع.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>إكسسوار القفل (Hardware Monogram Lock)</strong></td>
+                                    <td><span id="briefMetalName" class="highlight-text">ذهبي مطفي (Matte Gold)</span></td>
+                                    <td>تثبيت قفل VOG الهندسي المصنوع من سبيكة النحاس المطلية بالذهب عيار 18 المقاوم للأكسدة.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>الخياطة (Hand Stitching)</strong></td>
+                                    <td>خيوط نيلون مشمعة بلون <span id="briefStitchColor">ذهبي متناغم</span> سمك 0.8 مم</td>
+                                    <td>تنفيذ خياطة يدوية دقيقة بمعدل 8 غرز في البوصة الواحدة بزاوية مائلة.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>النقش الشخصي (Embossing)</strong></td>
+                                    <td>أحرف النقش: <span id="briefInitials" class="highlight-text">لا يوجد</span> (ورق ذهبي حراري)</td>
+                                    <td>النقش بالضغط الحراري على عمق 0.5 مم في المنتصف السفلي للواجهة.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>خطوط التغليف وشعار المطبوعات</strong></td>
+                                    <td>Didot / Bodoni Heavy مع مسافات أحرف متسعة وموزونة</td>
+                                    <td>طباعة الشعار على علبة التغليف الفاخرة (اللون النيود الدافئ) باللون الأسود الملكي.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="brief-footer-actions">
+                            <button id="copyBriefBtn" class="btn btn-outline"><i class="fa-solid fa-copy ml-2"></i>نسخ المواصفات كـ نص</button>
+                            <button id="printBriefBtn" class="btn btn-primary"><i class="fa-solid fa-print ml-2"></i>طباعة / حفظ كـ PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Brand Story section -->
+        <section class="brand-story-section">
+            <div class="story-container">
+                <div class="story-content">
+                    <span class="story-subtitle">رحلة الجمال الخالد</span>
+                    <h2>لماذا يمثل اسم VOG المستقبل؟</h2>
+                    <p>
+                        إن اسم VOG لم يختر عشوائياً؛ فهو يحمل رنيناً صوتياً قصيراً يشعرك بالأناقة الفرنسية، بينما يرمز حرف الـ V الملتوي في شعاره إلى عروة حقيبة صغيرة جاهزة لتحمل قصصكِ اليومية. في عالم متسارع، تقدم VOG ملاذاً للفخامة الصامتة والتصميم المستدام، حيث تُصنع الحقيبة لتدوم لجيل كامل وتزداد جمالاً مع مرور السنين.
+                    </p>
+                    <div class="story-stats">
+                        <div class="stat-item">
+                            <span class="stat-num">100%</span>
+                            <span class="stat-lbl">جلد طبيعي مستدام</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">18k</span>
+                            <span class="stat-lbl">أقفال مطلية بالذهب</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num">120</span>
+                            <span class="stat-lbl">ساعة عمل يدوية للحقيبة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Premium Footer -->
+    <footer class="luxury-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2 class="footer-logo">V O G</h2>
+                <p>صياغة الفخامة الرقمية والحقائب الجلدية الفاخرة.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+                    <a href="#" aria-label="Behance"><i class="fa-brands fa-behance"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links-grid">
+                <div class="footer-column">
+                    <h4>الروابط</h4>
+                    <ul>
+                        <li><a href="#hero">الرئيسية</a></li>
+                        <li><a href="#concept">الهوية البصرية</a></li>
+                        <li><a href="#collections">المعرض الفني</a></li>
+                        <li><a href="#customizer">استوديو التخصيص</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>دعم العملاء</h4>
+                    <ul>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">سياسة التوصيل والاسترجاع</a></li>
+                        <li><a href="#">دليل العناية بالجلود</a></li>
+                        <li><a href="#">حجز موعد زيارة خاصة</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 دار VOG للحقائب الفاخرة. جميع الحقوق محفوظة.</p>
+            <p class="developer-tag">تجسيد فني رقمي بواسطة Antigravity AI</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification element -->
+    <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-body">
+            <i class="fa-solid fa-check-circle toast-icon"></i>
+            <span id="toastMessage">تم نسخ المواصفات بنجاح!</span>
+        </div>
+    </div>
+
+    <!-- Custom Luxury Cursor -->
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-dot"></div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
