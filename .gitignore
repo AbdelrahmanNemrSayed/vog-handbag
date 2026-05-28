@@ -1,0 +1,6 @@
+.claude/
+.gemini/
+.system_generated/
+*.log
+node_modules/
+dist/
