@@ -103,7 +103,8 @@ document.addEventListener('DOMContentLoaded', () => {
         metal: 'gold',
         metalGradient: 'url(#metal-gold)',
         metalName: 'ذهبي مطفي (عقد 18)',
-        initials: ''
+        initials: '',
+        liningName: 'حرير بيج كلاسيكي'
     };
 
     // DOM Elements
@@ -301,6 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const briefMetalName = document.getElementById('briefMetalName');
     const briefStitchColor = document.getElementById('briefStitchColor');
     const briefInitials = document.getElementById('briefInitials');
+    const briefLiningName = document.getElementById('briefLiningName');
     
     generateBriefBtn.addEventListener('click', () => {
         // Generate dynamic serial
@@ -313,6 +315,9 @@ document.addEventListener('DOMContentLoaded', () => {
         briefTextureName.textContent = config.textureName;
         briefMetalName.textContent = config.metalName;
         briefInitials.textContent = config.initials ? config.initials : 'بدون نقش (No Embossing)';
+        if (briefLiningName) {
+            briefLiningName.textContent = config.liningName || 'حرير بيج كلاسيكي';
+        }
         
         // Stitch details text based on color choice
         const R = parseInt(config.color.substring(1, 3), 16);
@@ -347,9 +352,10 @@ document.addEventListener('DOMContentLoaded', () => {
 رمز الوثيقة الفنية: VOG-2026-${briefSerial.textContent}
 تاريخ التخصيص: ${new Date().toLocaleDateString('ar-EG')}
 
-1. مواصفات جلد الحقيبة:
+1. مواصفات جلد الحقيبة والبطانة:
    - لون الجلد: ${config.colorName} (${config.color})
    - الملمس: ${config.textureName}
+   - بطانة الحقيبة الداخلية: ${config.liningName || 'حرير بيج كلاسيكي'}
    - مادة الجلد: جلد عجل إيطالي معالج ومقاوم للخدش
 
 2. قطع الغيار المعدنية والقفل:
@@ -422,13 +428,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================================================
-    // 6. Professional Luxury Web Audio API Sound Synth Engine (No assets required!)
+    // 6. Boutique Ambient Pad Music Synthesizer & Sound FX (Web Audio API)
     // ==========================================================================
-    let isMuted = true; // Muted by default to respect user autoplay browser policies
+    let isMuted = true;
+    let audioCtx = null;
+    let padInterval = null;
+    let padNodes = [];
     const soundToggle = document.getElementById('soundToggle');
     
     if (soundToggle) {
-        // Start muted
         soundToggle.classList.add('muted');
         soundToggle.querySelector('i').className = 'fa-solid fa-volume-xmark';
         
@@ -437,59 +445,302 @@ document.addEventListener('DOMContentLoaded', () => {
             if (isMuted) {
                 soundToggle.classList.add('muted');
                 soundToggle.querySelector('i').className = 'fa-solid fa-volume-xmark';
-                showToast('تم كتم المؤثرات الصوتية الفاخرة.');
+                stopAmbientMusic();
+                showToast('تم كتم الموسيقى والمؤثرات الصوتية.');
             } else {
                 soundToggle.classList.remove('muted');
                 soundToggle.querySelector('i').className = 'fa-solid fa-volume-high';
-                // Play a brief startup plink sound to confirm unmute
-                playLuxurySound(880, 'sine', 0.08, 0.05);
-                setTimeout(() => playLuxurySound(1320, 'sine', 0.04, 0.12), 80);
-                showToast('تم تفعيل المؤثرات الصوتية التفاعلية الفاخرة.');
+                
+                // Play entry chime sound
+                playLuxurySound(880, 'sine', 0.15, 0.04);
+                setTimeout(() => playLuxurySound(1320, 'sine', 0.08, 0.08), 80);
+                
+                // Start background music loop
+                startAmbientMusic();
+                showToast('تم تشغيل موسيقى صالة العرض الهادئة والمؤثرات التفاعلية.');
             }
         });
     }
 
-    // Advanced Synthesizer utilizing Web Audio API
-    function playLuxurySound(frequency = 1000, type = 'sine', duration = 0.1, gainVal = 0.08) {
+    // Play a single soft tap/plink sound for UI interactions
+    function playLuxurySound(frequency = 1000, type = 'sine', duration = 0.15, gainVal = 0.05) {
         if (isMuted) return;
         try {
             const AudioContext = window.AudioContext || window.webkitAudioContext;
             if (!AudioContext) return;
-            const ctx = new AudioContext();
+            if (!audioCtx) audioCtx = new AudioContext();
             
-            const osc = ctx.createOscillator();
-            const gainNode = ctx.createGain();
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
             
             osc.type = type;
-            osc.frequency.setValueAtTime(frequency, ctx.currentTime);
+            osc.frequency.setValueAtTime(frequency, audioCtx.currentTime);
             
-            // Soft envelope curves to simulate fine glassware/metallic taps
-            gainNode.gain.setValueAtTime(0, ctx.currentTime);
-            gainNode.gain.linearRampToValueAtTime(gainVal, ctx.currentTime + 0.01);
-            gainNode.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+            gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+            gainNode.gain.linearRampToValueAtTime(gainVal, audioCtx.currentTime + 0.01);
+            gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
             
             osc.connect(gainNode);
-            gainNode.connect(ctx.destination);
+            gainNode.connect(audioCtx.destination);
             
-            osc.start(ctx.currentTime);
-            osc.stop(ctx.currentTime + duration);
+            osc.start(audioCtx.currentTime);
+            osc.stop(audioCtx.currentTime + duration);
         } catch (e) {
-            console.warn("Audio Context blocked or unsupported: ", e);
+            console.warn("Audio error: ", e);
         }
     }
 
-    // Play pleasant UI sounds on clicking customization options
-    const playInteractionSound = () => {
-        playLuxurySound(1100, 'sine', 0.15, 0.05);
-    };
+    // synthesized ambient pad chord loops playing Major 7th & Minor 9th chords softly
+    function startAmbientMusic() {
+        try {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return;
+            if (!audioCtx) audioCtx = new AudioContext();
+            
+            const chords = [
+                [174.61, 220.00, 261.63, 329.63], // F Maj 7
+                [220.00, 261.63, 329.63, 392.00, 493.88], // A Min 9
+                [130.81, 164.81, 196.00, 246.94], // C Maj 7
+                [146.83, 174.61, 220.00, 293.66, 349.23]  // D Min 9
+            ];
+            
+            let chordIndex = 0;
+            
+            const playNextChord = () => {
+                if (isMuted || !audioCtx) return;
+                
+                const now = audioCtx.currentTime;
+                
+                // Slow envelope transition: fade out old pads
+                padNodes.forEach(node => {
+                    try {
+                        node.gain.gain.cancelScheduledValues(now);
+                        node.gain.gain.setValueAtTime(node.gain.gain.value, now);
+                        node.gain.gain.exponentialRampToValueAtTime(0.0001, now + 2);
+                        setTimeout(() => { try { node.osc.stop(); } catch(e){} }, 2500);
+                    } catch(e){}
+                });
+                padNodes = [];
+                
+                const chord = chords[chordIndex];
+                chordIndex = (chordIndex + 1) % chords.length;
+                
+                // Play notes of the chord softly
+                chord.forEach(freq => {
+                    const osc = audioCtx.createOscillator();
+                    const gainNode = audioCtx.createGain();
+                    
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    
+                    // Ultra soft slow pad volume envelope (2.5s attack, 3.5s sustain, 3.5s release)
+                    gainNode.gain.setValueAtTime(0, now);
+                    gainNode.gain.linearRampToValueAtTime(0.012, now + 2.5); // Very soft volume
+                    gainNode.gain.setValueAtTime(0.012, now + 5.0);
+                    gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 9.0);
+                    
+                    osc.connect(gainNode);
+                    gainNode.connect(audioCtx.destination);
+                    
+                    osc.start(now);
+                    osc.stop(now + 9.5);
+                    
+                    padNodes.push({ osc, gain: gainNode });
+                });
+            };
+            
+            playNextChord();
+            padInterval = setInterval(playNextChord, 9000); // Trigger next chord every 9 seconds
+        } catch(e) {
+            console.warn("Ambient pad engine blocked:", e);
+        }
+    }
+    
+    function stopAmbientMusic() {
+        clearInterval(padInterval);
+        const now = audioCtx ? audioCtx.currentTime : 0;
+        padNodes.forEach(node => {
+            try {
+                node.gain.gain.cancelScheduledValues(now);
+                node.gain.gain.setValueAtTime(node.gain.gain.value, now);
+                node.gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+                setTimeout(() => { try { node.osc.stop(); } catch(e){} }, 2000);
+            } catch(e){}
+        });
+        padNodes = [];
+    }
 
-    // Bind customizer elements to clicks
-    document.querySelectorAll('.color-option-btn, .texture-option-btn, .metal-option-btn, .swatch-item, .btn, #closeBriefBtn').forEach(el => {
-        el.addEventListener('click', playInteractionSound);
+    // Play soft click on option selecting
+    const playClickFX = () => playLuxurySound(1100, 'sine', 0.15, 0.05);
+
+    // Bind customizer elements to sound FX
+    document.querySelectorAll('.color-option-btn, .texture-option-btn, .metal-option-btn, .swatch-item, .btn, #closeBriefBtn, .angle-tab-btn, .lining-option-btn').forEach(el => {
+        el.addEventListener('click', playClickFX);
     });
 
     // ==========================================================================
-    // 7. Custom luxury cursor logic (Desktop only)
+    // 7. Multi-Angle View Toggle (Front, Side, Interior) & Lining Binding
+    // ==========================================================================
+    const angleButtons = document.querySelectorAll('.angle-tab-btn');
+    const handbagSvg = document.getElementById('handbagSvg');
+    const handbagSvgSide = document.getElementById('handbagSvgSide');
+    const handbagSvgInterior = document.getElementById('handbagSvgInterior');
+    const bagLining = document.getElementById('bagLining');
+    
+    angleButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            angleButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const view = btn.getAttribute('data-view');
+            
+            // Hide all views first
+            handbagSvg.style.display = 'none';
+            handbagSvgSide.style.display = 'none';
+            handbagSvgInterior.style.display = 'none';
+            
+            // Reveal active view with visual feedback
+            if (view === 'front') {
+                handbagSvg.style.display = 'block';
+            } else if (view === 'side') {
+                handbagSvgSide.style.display = 'block';
+            } else if (view === 'interior') {
+                handbagSvgInterior.style.display = 'block';
+            }
+            
+            triggerPreviewAnimation();
+        });
+    });
+
+    // Lining Customizer selection
+    const liningButtons = document.querySelectorAll('.lining-option-btn');
+    liningButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            liningButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            config.lining = btn.getAttribute('data-lining');
+            config.liningColor = btn.getAttribute('data-color');
+            config.liningName = btn.getAttribute('data-name');
+            
+            // Apply fill color to internal lining SVG circle
+            if (bagLining) {
+                bagLining.setAttribute('fill', config.liningColor);
+            }
+            
+            // UX Spell: Automatically switch view to "Interior" to show the user the inside!
+            const interiorTabBtn = document.querySelector('.angle-tab-btn[data-view="interior"]');
+            if (interiorTabBtn && !interiorTabBtn.classList.contains('active')) {
+                setTimeout(() => {
+                    interiorTabBtn.click();
+                    showToast(`تم عرض داخل الحقيبة بـ ${config.liningName}`);
+                }, 200);
+            }
+        });
+    });
+
+    // ==========================================================================
+    // 8. Luxury Stylist AI Real-time Recommendations
+    // ==========================================================================
+    const stylistText = document.getElementById('stylistText');
+    const stylistSwatches = document.getElementById('stylistSwatches');
+    
+    function updateStylistRecommendations() {
+        if (!stylistText || !stylistSwatches) return;
+        
+        let text = "";
+        let swatchesHtml = "";
+        
+        switch(config.color) {
+            case '#0D0D0D': // Royal Black
+                text = "حقيبة **الأسود الملكي** هي مرادف الأناقة الصامتة الخالدة. ننصحكِ بتنسيقها مع معطف خندق بيج طويل (Trench Coat)، وإكسسوارات ذهبية عيار 18، وقميص من الكتان الأبيض النظيف لتعطي طابعاً ملكياً بامتياز.";
+                swatchesHtml = `
+                    <div class="swatches-row">
+                        <div class="swatch-mini" style="background-color: #D2B48C;" title="بيج خندقي"></div>
+                        <div class="swatch-mini" style="background-color: #FFFFFF;" title="أبيض ناصع"></div>
+                        <div class="swatch-mini" style="background-color: #C5A059;" title="ذهبي مطفي"></div>
+                    </div>
+                `;
+                break;
+            case '#E6D8D2': // Luxury Nude
+                text = "درجة **النيود الساتان** تعكس هدوءً نبيلاً وأناقة عصرية هادئة. ننصحكِ بمطابقتها مع قطع صوف مخملية باللون الأخضر الزمردي أو البني الكستنائي الداكن، مع مجوهرات اللؤلؤ ووشاح كريمي ناعم.";
+                swatchesHtml = `
+                    <div class="swatches-row">
+                        <div class="swatch-mini" style="background-color: #0B251E;" title="أخضر زمردي"></div>
+                        <div class="swatch-mini" style="background-color: #5C4033;" title="بني كستنائي"></div>
+                        <div class="swatch-mini" style="background-color: #FFFDD0;" title="كريمي دافئ"></div>
+                    </div>
+                `;
+                break;
+            case '#0B251E': // Emerald Green
+                text = "حقيبة **الأخضر الزمردي بنقشة جلد التمساح** تمنحكِ حضوراً جريئاً ونخبوياً جداً. نقترح تنسيقها مع سترة مخملية بلون الأحمر القرمزي الداكن، أو طقم كامل من الساتان الأسود الفخم وإكسسوارات ذهبية.";
+                swatchesHtml = `
+                    <div class="swatches-row">
+                        <div class="swatch-mini" style="background-color: #6B1D1F;" title="أحمر قرمزي"></div>
+                        <div class="swatch-mini" style="background-color: #0D0D0D;" title="أسود كلاسيكي"></div>
+                        <div class="swatch-mini" style="background-color: #C5A059;" title="ذهبي مطفي"></div>
+                    </div>
+                `;
+                break;
+            case '#6b1d1f': // Crimson Red
+                text = "درجة **الأحمر القرمزي المخملي** ترمز للشغف والقوة البصرية. تنسجم بشكل ساحر مع فستان حريري باللون الأبيض العاجي الراقي، أو بليزر شيك باللون الرمادي الداكن وساعة يد معدنية ذهبية.";
+                swatchesHtml = `
+                    <div class="swatches-row">
+                        <div class="swatch-mini" style="background-color: #F2F0EA;" title="أبيض عاجي"></div>
+                        <div class="swatch-mini" style="background-color: #4A4A4A;" title="رمادي داكن"></div>
+                        <div class="swatch-mini" style="background-color: #FFE57F;" title="ذهبي مصقول"></div>
+                    </div>
+                `;
+                break;
+            case '#F2F0EA': // Ivory White
+                text = "حقيبة **الأبيض العاجي** هي لوحة فنية نقية تعبر عن النقاء والرفاهية الصامتة. ننصحكِ بتنسيقها مع سترة تويد زرقاء داكنة (Royal Navy Tweed)، وبنطلون جينز داكن فاخر، مع لمسة كلاسيكية فضية.";
+                swatchesHtml = `
+                    <div class="swatches-row">
+                        <div class="swatch-mini" style="background-color: #1A365D;" title="كحلي ملكي"></div>
+                        <div class="swatch-mini" style="background-color: #E6D8D2;" title="نيود بيج"></div>
+                        <div class="swatch-mini" style="background-color: #CCCCCC;" title="فضي مصقول"></div>
+                    </div>
+                `;
+                break;
+        }
+        
+        stylistText.innerHTML = text;
+        stylistSwatches.innerHTML = `<span class="stylist-swatch-label">الألوان المقترحة للملابس:</span>` + swatchesHtml;
+    }
+    
+    // Bind dynamic recommendations on color changes
+    colorButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            updateStylistRecommendations();
+            
+            // Also update exterior casing layers on all SVGs!
+            document.getElementById('bagBodySide').setAttribute('fill', config.color);
+            document.getElementById('bagBodyInt').setAttribute('fill', config.color);
+            
+            document.getElementById('bagHandleSide').setAttribute('stroke', config.color);
+            document.getElementById('bagHandleIntLeft').setAttribute('stroke', config.color);
+            document.getElementById('bagHandleIntRight').setAttribute('stroke', config.color);
+            
+            updateStitchingContrast();
+        });
+    });
+
+    // Texture changes sync across all angle SVGs
+    textureButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const crocLayers = [bagTextureCroc, document.getElementById('bagTextureCrocSide'), document.getElementById('bagTextureCrocInt')];
+            const suedeLayers = [bagTextureSuede, document.getElementById('bagTextureSuedeSide'), document.getElementById('bagTextureSuedeInt')];
+            
+            crocLayers.forEach(el => { if (el) el.style.display = (config.texture === 'croc' ? 'block' : 'none'); });
+            suedeLayers.forEach(el => { if (el) el.style.display = (config.texture === 'suede' ? 'block' : 'none'); });
+        });
+    });
+
+    // Call update once on start
+    updateStylistRecommendations();
+
+    // ==========================================================================
+    // 9. Custom luxury cursor logic (Desktop only)
     // ==========================================================================
     const cursor = document.querySelector('.custom-cursor');
     const cursorDot = document.querySelector('.custom-cursor-dot');
@@ -512,13 +763,10 @@ document.addEventListener('DOMContentLoaded', () => {
             cursorDot.style.opacity = '0';
         });
         
-        // Smooth interpolation loop (60fps)
         const updateCursor = () => {
-            // Outline lag effect
             cursorX += (mouseX - cursorX) * 0.15;
             cursorY += (mouseY - cursorY) * 0.15;
             
-            // Dot responsive following
             dotX += (mouseX - dotX) * 0.35;
             dotY += (mouseY - dotY) * 0.35;
             
@@ -532,13 +780,11 @@ document.addEventListener('DOMContentLoaded', () => {
         };
         requestAnimationFrame(updateCursor);
         
-        // Hover state trigger for links, buttons and panels
-        const interactiveElements = document.querySelectorAll('a, button, input, .color-option-btn, .texture-option-btn, .metal-option-btn, .swatch-item');
+        const interactiveElements = document.querySelectorAll('a, button, input, .color-option-btn, .texture-option-btn, .metal-option-btn, .swatch-item, .angle-tab-btn, .lining-option-btn');
         interactiveElements.forEach(el => {
             el.addEventListener('mouseenter', () => {
                 cursor.classList.add('hovered');
                 cursorDot.classList.add('hovered');
-                // Play dynamic micro hover sound swell (extremely low-pitched soft tap)
                 playLuxurySound(550, 'sine', 0.05, 0.015);
             });
             el.addEventListener('mouseleave', () => {
@@ -549,10 +795,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================================================
-    // 8. Scroll Reveal Animations (IntersectionObserver)
+    // 10. Scroll Reveal Animations (IntersectionObserver)
     // ==========================================================================
-    // Setup reveal classes on elements dynamically
-    const revealTargets = document.querySelectorAll('.bento-card, .catalog-card, .customizer-preview-panel, .customizer-controls-panel, .story-container, .section-header');
+    const revealTargets = document.querySelectorAll('.bento-card, .catalog-card, .customizer-preview-panel, .customizer-controls-panel, .story-container, .section-header, .lookbook-card, .craft-step');
     revealTargets.forEach(target => {
         target.classList.add('reveal-fade');
     });
@@ -561,7 +806,7 @@ document.addEventListener('DOMContentLoaded', () => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('reveal-fade', 'active');
-                observer.unobserve(entry.target); // Trigger once
+                observer.unobserve(entry.target);
             }
         });
     }, {
@@ -574,36 +819,37 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ==========================================================================
-    // 9. Interactive Parallax Depth & Metallic Light Reflection System
+    // 11. Interactive Parallax Depth & Metallic Light Reflection System
     // ==========================================================================
     const canvasContainer = document.getElementById('bagCanvasContainer');
     
     if (canvasContainer) {
-        const bagSvg = document.getElementById('handbagSvg');
+        const bagSvgs = [handbagSvg, handbagSvgSide, handbagSvgInterior];
         
-        // Dynamic metallic light reflection gradients
         const goldGrad = document.getElementById('metal-gold');
         const silverGrad = document.getElementById('metal-silver');
         const gunmetalGrad = document.getElementById('metal-gunmetal');
         
         canvasContainer.addEventListener('mousemove', (e) => {
             const rect = canvasContainer.getBoundingClientRect();
-            const x = e.clientX - rect.left; // x position within container
-            const y = e.clientY - rect.top;  // y position within container
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
             
-            // Normalize values (-0.5 to 0.5)
             const normX = (x / rect.width) - 0.5;
             const normY = (y / rect.height) - 0.5;
             
-            // 3D Parallax Tilt Effect
-            const maxTilt = 12; // Maximum tilt degrees
+            const maxTilt = 12;
             const tiltX = -normY * maxTilt;
             const tiltY = normX * maxTilt;
-            bagSvg.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.01)`;
-            bagSvg.style.transition = 'transform 0.1s ease'; // Fast responsive follow
             
-            // Lock Parallax Metallic light reflection: shift linear gradient angles!
-            // Dynamically slide the gradients start/end coordinates based on mouse
+            bagSvgs.forEach(svg => {
+                if (svg && svg.style.display !== 'none') {
+                    svg.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.01)`;
+                    svg.style.transition = 'transform 0.1s ease';
+                }
+            });
+            
+            // Lock Parallax reflection
             const shiftX1 = 0.2 + (normX * 0.4);
             const shiftY1 = 0.2 + (normY * 0.4);
             const shiftX2 = 0.8 + (normX * 0.4);
@@ -619,12 +865,14 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
         
-        // Reset transform on mouse exit
         canvasContainer.addEventListener('mouseleave', () => {
-            bagSvg.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
-            bagSvg.style.transition = 'transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1)';
+            bagSvgs.forEach(svg => {
+                if (svg) {
+                    svg.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)';
+                    svg.style.transition = 'transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1)';
+                }
+            });
             
-            // Reset gradients coordinates slowly
             [goldGrad, silverGrad, gunmetalGrad].forEach(grad => {
                 if (grad) {
                     grad.setAttribute('x1', '0');
@@ -634,5 +882,122 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         });
+    }
+
+    // ==========================================================================
+    // 12. AR Virtual Try-On Camera and Draggable System
+    // ==========================================================================
+    const arModal = document.getElementById('arModal');
+    const arTryOnBtn = document.getElementById('arTryOnBtn');
+    const closeArBtn = document.getElementById('closeArBtn');
+    const arVideo = document.getElementById('arVideo');
+    const arCameraFallback = document.getElementById('arCameraFallback');
+    const arFloatingBag = document.getElementById('arFloatingBag');
+    const arBagImg = document.getElementById('arBagImg');
+    
+    const scaleUpBag = document.getElementById('scaleUpBag');
+    const scaleDownBag = document.getElementById('scaleDownBag');
+    
+    let cameraStream = null;
+    let arScale = 1;
+    let arPosX = 0, arPosY = 0;
+    
+    if (arTryOnBtn && arModal) {
+        arTryOnBtn.addEventListener('click', () => {
+            arModal.style.display = 'flex';
+            
+            // Set bag image overlay matching current selected customized color
+            if (config.color === '#0D0D0D') {
+                arBagImg.src = 'assets/vog_black_bag.png';
+            } else if (config.color === '#E6D8D2') {
+                arBagImg.src = 'assets/vog_nude_bag.png';
+            } else if (config.color === '#0B251E') {
+                arBagImg.src = 'assets/vog_green_bag.png';
+            } else {
+                // Fallback to black bag
+                arBagImg.src = 'assets/vog_black_bag.png';
+            }
+            
+            // Request camera stream natively (user facing mode)
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } })
+                    .then(stream => {
+                        cameraStream = stream;
+                        arVideo.srcObject = stream;
+                        arVideo.style.display = 'block';
+                        arCameraFallback.style.display = 'none';
+                        showToast('تم فتح كاميرا محاكي الواقع المعزز AR بنجاح!');
+                    })
+                    .catch(err => {
+                        console.warn("Camera blocked or error: ", err);
+                        // Trigger elegant fallback model image
+                        arVideo.style.display = 'none';
+                        arCameraFallback.style.display = 'flex';
+                    });
+            } else {
+                arVideo.style.display = 'none';
+                arCameraFallback.style.display = 'flex';
+            }
+        });
+        
+        closeArBtn.addEventListener('click', () => {
+            arModal.style.display = 'none';
+            // Stop camera stream tracks to safely close device camera hardware
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+            arVideo.srcObject = null;
+        });
+        
+        // Draggable Overlay setup
+        let isDragging = false;
+        let startX = 0, startY = 0;
+        
+        // Touch events
+        arFloatingBag.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            startX = e.touches[0].clientX - arPosX;
+            startY = e.touches[0].clientY - arPosY;
+        });
+        arFloatingBag.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            arPosX = e.touches[0].clientX - startX;
+            arPosY = e.touches[0].clientY - startY;
+            updateArTransform();
+        });
+        arFloatingBag.addEventListener('touchend', () => isDragging = false);
+        
+        // Mouse events
+        arFloatingBag.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX - arPosX;
+            startY = e.clientY - arPosY;
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            arPosX = e.clientX - startX;
+            arPosY = e.clientY - startY;
+            updateArTransform();
+        });
+        window.addEventListener('mouseup', () => isDragging = false);
+        
+        // Scaling functions
+        scaleUpBag.addEventListener('click', (e) => {
+            e.stopPropagation();
+            arScale += 0.08;
+            updateArTransform();
+        });
+        scaleDownBag.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (arScale > 0.4) {
+                arScale -= 0.08;
+                updateArTransform();
+            }
+        });
+        
+        function updateArTransform() {
+            arFloatingBag.style.transform = `translate3d(${arPosX}px, ${arPosY}px, 0) scale(${arScale})`;
+        }
     }
 });
