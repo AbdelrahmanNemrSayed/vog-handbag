@@ -184,6 +184,9 @@ document.addEventListener('DOMContentLoaded', () => {
         let B = parseInt(hex.substring(5, 7), 16);
         const brightness = (R * 299 + G * 587 + B * 114) / 1000;
         
+        const stitchingSide = document.getElementById('bagStitchingSide');
+        const stitchingInt = document.getElementById('bagStitchingInt');
+        
         // If the bag color is very dark (black/green/crimson), stitch with elegant gold thread.
         // If it is very light (nude/white), stitch with matching warm beige or light grey thread.
         if (brightness < 45) {
@@ -191,11 +194,29 @@ document.addEventListener('DOMContentLoaded', () => {
             bagFlapStitching.setAttribute('stroke', '#C5A059');
             bagStitching.setAttribute('opacity', '0.6');
             bagFlapStitching.setAttribute('opacity', '0.6');
+            
+            if (stitchingSide) {
+                stitchingSide.setAttribute('stroke', '#C5A059');
+                stitchingSide.setAttribute('opacity', '0.6');
+            }
+            if (stitchingInt) {
+                stitchingInt.setAttribute('stroke', '#C5A059');
+                stitchingInt.setAttribute('opacity', '0.6');
+            }
         } else {
             bagStitching.setAttribute('stroke', '#8A7A71'); // Darker contrast taupe
             bagFlapStitching.setAttribute('stroke', '#8A7A71');
             bagStitching.setAttribute('opacity', '0.7');
             bagFlapStitching.setAttribute('opacity', '0.7');
+            
+            if (stitchingSide) {
+                stitchingSide.setAttribute('stroke', '#8A7A71');
+                stitchingSide.setAttribute('opacity', '0.7');
+            }
+            if (stitchingInt) {
+                stitchingInt.setAttribute('stroke', '#8A7A71');
+                stitchingInt.setAttribute('opacity', '0.7');
+            }
         }
     }
 
