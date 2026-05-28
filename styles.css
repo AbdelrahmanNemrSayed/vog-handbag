@@ -2410,11 +2410,67 @@ body {
     }
 }
 @media (max-width: 550px) {
+    .hero-title {
+        font-size: 2.2rem;
+    }
+    .hero-description {
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+    }
+    .hero-ctas {
+        flex-direction: column;
+        width: 100%;
+        gap: 1rem;
+    }
+    .hero-ctas .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .floating-logo-card {
+        width: 100%;
+        max-width: 320px;
+        padding: 2.5rem 1.5rem;
+    }
+    .section-header {
+        margin-bottom: 2.5rem;
+    }
+    .section-title {
+        font-size: 1.9rem;
+    }
+    .customizer-preview-panel {
+        padding: 1.5rem;
+    }
+    .bag-canvas-container {
+        height: 350px;
+    }
     .lining-options-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+    }
+    .lining-option-btn {
+        padding: 0.6rem 0.3rem;
+        font-size: 0.65rem;
+    }
+    .lining-swatch {
+        width: 16px;
+        height: 16px;
     }
     .metal-options-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+    }
+    .metal-option-btn {
+        padding: 0.6rem 0.3rem;
+        font-size: 0.65rem;
+    }
+    .metal-swatch {
+        width: 20px;
+        height: 20px;
+        margin-bottom: 0.4rem;
+    }
+    .color-option-btn {
+        width: 44px;
+        height: 44px;
     }
     .ar-modal-content {
         max-width: 100%;
